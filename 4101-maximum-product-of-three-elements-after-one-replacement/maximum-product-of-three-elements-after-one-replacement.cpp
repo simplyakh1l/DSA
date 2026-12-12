@@ -1,12 +1,12 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        int mini=INT_MAX;
+        
         int n=nums.size();
 
         for(int i=0;i<n;i++){
             nums[i]=abs(nums[i]);
-            mini=min(mini,nums[i]);
+        
         }
 
         sort(nums.begin(),nums.end());
