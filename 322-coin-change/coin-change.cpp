@@ -1,24 +1,25 @@
 class Solution {
 public:
-    int coinChange(vector<int>& a, int amt) {
-        int n=a.size();
-        long long t[n+1][amt+1];
-
-        for(int j=0;j<amt+1;j++)t[0][j]=INT_MAX;
-        for(int i=0;i<n+1;i++)t[i][0]=0;
-
-        
-        for(long long i=1;i<n+1;i++){
-            for(long long j=1;j<amt+1;j++){
-                if(a[i-1]<=j){
-                    long long inc=1+t[i][j-a[i-1]];
-                    long long exc=t[i-1][j];
-                    t[i][j]=min(inc,exc);
-                }
-                else t[i][j]=t[i-1][j];
-            }
+    vector<int>dp;
+    int sol(vector<int>&a,int t){
+        if(t==0){
+            return 0;
         }
-        if(t[n][amt]>=INT_MAX)return -1;
-        return t[n][amt];
+        if(t<0)return INT_MAX;
+        if(dp[t]!=-1)return dp[t];
+
+        int ans=INT_MAX;
+        for(auto it:a){
+            ans=min(ans,sol(a,t-it));
+        }
+        if(ans==INT_MAX)return dp[t]=INT_MAX;
+        return dp[t]=ans+1;
+    }
+    int coinChange(vector<int>& a, int t) {
+        dp.resize(t+1,-1);
+        int n=a.size();
+        int ans=sol(a,t);
+        if(ans==INT_MAX)return -1;
+        return ans;
     }
 };
