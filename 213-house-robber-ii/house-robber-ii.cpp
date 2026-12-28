@@ -1,23 +1,23 @@
 class Solution {
 public:
-    vector<int>dp;
-    int sol(vector<int>&a,int ind,int i){
-        if(i==ind)return a[ind];
-        if(i<ind)return 0;
-        if(dp[i]!=-1)return dp[i];
-        int p=a[i]+sol(a,ind,i-2);
-        int np=sol(a,ind,i-1);
-        return dp[i]=max(p,np);
+    int n;
+    vector<vector<int >>dp;
+    int f=0;
+    int sol(vector<int>&a,int i){
+        if(i>=n || (f && i>=n-1))return 0;
+        if(dp[i][f]!=-1)return dp[i][f];
+
+        if(i==0)f=1;
+        int c1=a[i]+sol(a,i+2);
+        if(i==0)f=0;
+        int c2=sol(a,i+1);
+        return dp[i][f]=max(c1,c2);
     }
     int rob(vector<int>& a) {
-        int n=a.size();
-        if(n==1)return a[0];
-        dp.assign(n,-1);
-        int a1=sol(a,0,n-2);
-        dp.assign(n,-1);
-        int a2=sol(a,1,n-1);
-        return max(a1,a2);
-
+        n=a.size();
+        dp.resize(n,vector<int>(2,-1));
         
+        int ans=sol(a,0);
+        return ans;
     }
 };
