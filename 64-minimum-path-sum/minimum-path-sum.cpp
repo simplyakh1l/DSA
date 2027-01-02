@@ -1,27 +1,20 @@
 class Solution {
 public:
-    int n,m;
-    vector<vector<int> >dp;
-    int sol(int i,int j,vector<vector<int> >&a){
-        if(i==n-1 && j==m-1)return a[i][j];
-        if(i>=n || j>=m)return INT_MAX;
-        if(dp[i][j]!=-1)return dp[i][j];
-
-        int c1=sol(i,j+1,a);
-        int c2=sol(i+1,j,a);
-
-        if(c1!=INT_MAX)c1+=a[i][j];
-        if(c2!=INT_MAX)c2+=a[i][j];
-
-        return dp[i][j]=min(c1,c2);
-    }
     int minPathSum(vector<vector<int>>& a) {
-        n=a.size();
-        m=a[0].size();
-        dp.assign(n,vector<int>(m,-1));
+        int n=a.size(),m=a[0].size();
+        int dp[n][m];
+        dp[n-1][m-1]=a[n-1][m-1];
 
-        int ans=sol(0,0,a);
-        return ans;
+        for(int i=n-1;i>=0;i--){
+            for(int j=m-1;j>=0;j--){
+                if(i==n-1 && j==m-1)continue;
+
+                int c1=(j<m-1)?dp[i][j+1]:INT_MAX;
+                int c2=(i<n-1)?dp[i+1][j]:INT_MAX;
+                dp[i][j]=a[i][j]+min(c1,c2);
+            }
+        }
+        return dp[0][0];
 
         
     }
